@@ -1,18 +1,17 @@
 # arc-gotchas
 
-Verified engineering notes, pitfalls, and testing patterns for building consumer
-financial applications on **Arc** (Circle's Layer 1 where USDC is the native gas
-token).
+Notes, pitfalls, and testing patterns for building consumer financial apps on
+**Arc** (Circle's Layer 1 where USDC is the native gas token).
 
 Every entry below is marked **VERIFIED** (measured live on Arc Testnet, chain ID
-`5042002`) or **REASONED** (strongly inferred, pending an explicit live probe).
-Compiled by the [Weself](https://github.com/Weself-ux) engineering team.
+`5042002`) or **REASONED** (inferred, pending an explicit live probe). Measured
+while building [WeSelf](https://github.com/Weself-ux) on Arc Testnet.
 
-## Quick Reference — Arc Testnet (`5042002` / `0x4CEF52`)
+## Quick Reference: Arc Testnet (`5042002` / `0x4CEF52`)
 
 | Component | Address / Value | Notes |
 |---|---|---|
-| RPC | `https://rpc.testnet.arc.network` | Public RPC rate-limits and rejects wide `eth_getLogs` |
+| RPC | `https://rpc.testnet.arc.io` | Public RPC rate-limits and rejects wide `eth_getLogs` |
 | Explorer | `https://testnet.arcscan.app` | Blockscout-based |
 | USDC ERC-20 (6 dp) | `0x3600000000000000000000000000000000000000` | **Has bytecode** (`SafeERC20` works) |
 | USDC Precompile | `0x1800000000000000000000000000000000000000` | **No bytecode** (causes fork `StackUnderflow`) |
